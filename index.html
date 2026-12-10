@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>URL to Image</title>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- QR Code Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       STEP 1: START PAGE
+  ============================================================ -->
+  <div id="pageStep1" class="page active">
+    <div class="app">
+      <div class="header">
+        <div class="brand">
+          <b>URL to Image</b>
+          <span>SECURE IMAGE VAULT</span>
+        </div>
+        <i class="fa-solid fa-circle-check" style="color:#10B981; font-size:16px;"></i>
+      </div>
+
+      <div class="card" style="justify-content: center;">
+        <div class="brand-watermark">
+          <div class="wm-text">SOIM_AS</div>
+          <div class="wm-sub">URL TO IMAGE</div>
+        </div>
+
+        <button class="btn btn-primary" id="uploadBtn" style="margin-top: 20px;">
+          <i class="fa-solid fa-upload"></i> Upload Image
+        </button>
+        
+        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+      </div>
+
+      <div class="secure-badge">
+        <i class="fa-solid fa-shield-halved"></i> Your images are stored securely on Cloudinary.
+      </div>
+
+      <div class="footer">
+        &copy; All rights reserved — soim_as
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STEP 2: PREVIEW & CONFIRM
+  ============================================================ -->
+  <div id="pageStep2" class="page">
+    <div class="app">
+      <div class="header">
+        <button class="back-btn" onclick="goToStep(1)">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div class="brand" style="text-align: center; flex: 1;">
+          <b>Preview</b>
+          <span>CONFIRM IMAGE</span>
+        </div>
+        <div style="width: 34px;"></div>
+      </div>
+
+      <div class="card">
+        <div style="flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 10px 0;">
+          <img id="previewImage" class="preview-image" alt="Preview">
+        </div>
+        
+        <div class="status-msg" id="statusMsgPreview"></div>
+        
+        <button class="btn btn-primary" id="confirmUploadBtn" style="margin-top: 10px;">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Upload & Generate QR
+        </button>
+      </div>
+
+      <div class="footer">
+        &copy; All rights reserved — soim_as
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STEP 3: QR RESULT
+  ============================================================ -->
+  <div id="pageStep3" class="page">
+    <div class="app">
+      <div class="header">
+        <div class="brand">
+          <b>Success!</b>
+          <span>YOUR QR IS READY</span>
+        </div>
+        <i class="fa-solid fa-circle-check" style="color:#10B981; font-size:16px;"></i>
+      </div>
+
+      <div class="card" style="justify-content: center; align-items: center;">
+        <!-- QR code and (desktop only) side icons -->
+        <div class="qr-with-actions">
+          <!-- Left icon (download) - only visible on desktop -->
+          <div class="qr-side-actions" id="qrSideActionsDesktopLeft" style="display: none;">
+            <button class="icon-btn" id="downloadQrBtnDesktop" title="Download QR">
+              <i class="fa-solid fa-download"></i>
+            </button>
+          </div>
+
+          <div class="qr-wrapper" id="qrWrapper">
+            <div id="qrcode"></div>
+          </div>
+
+          <!-- Right icon (share) - only visible on desktop -->
+          <div class="qr-side-actions" id="qrSideActionsDesktopRight" style="display: none;">
+            <button class="icon-btn" id="shareQrBtnDesktop" title="Share QR">
+              <i class="fa-solid fa-share-nodes"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="status-msg" id="statusMsgQr" style="margin-bottom: 20px;">Scan this to view the image</div>
+
+        <!-- Original buttons (mobile) - hidden on desktop via CSS -->
+        <div class="row" id="mobileQrButtons">
+          <button class="btn btn-ghost" id="downloadQrBtn">
+            <i class="fa-solid fa-download"></i> Download
+          </button>
+          <button class="btn btn-ghost" id="shareQrBtn">
+            <i class="fa-solid fa-share-nodes"></i> Share
+          </button>
+        </div>
+        
+        <button class="btn btn-primary" style="margin-top: 12px;" onclick="goToStep(1)">
+          <i class="fa-solid fa-plus"></i> Create Another
+        </button>
+      </div>
+
+      <div class="secure-badge">
+        <i class="fa-solid fa-shield-halved"></i> Your images are stored securely on Cloudinary.
+      </div>
+
+      <div class="footer">
+        &copy; All rights reserved — soim_as
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       VIEW CONTAINER (for scanned QR codes)
+  ============================================================ -->
+  <div id="viewContainer" class="view-container hidden"></div>
+
+  <!-- Custom Script -->
+  <script src="function.js"></script>
+</body>
+</html>
